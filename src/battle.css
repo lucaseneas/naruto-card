@@ -1,0 +1,242 @@
+.game {
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 3svh 3vw;
+}
+.arena {
+  width: min(94vw, 1100px);
+  text-align: center;
+  --size: min(26svh,25vw,245px);
+}
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2vw;
+  font: 700 clamp(17px,2.4vw,27px)/1 var(--display);
+  text-transform: uppercase;
+}
+.scoreboard h1 { font-size: .9em; letter-spacing: .06em; white-space: nowrap; }
+.scoreboard div { display: flex; align-items: center; justify-content: flex-end; gap: .6em; color: var(--orange); width: 5em; }
+.scoreboard div:last-child { color: #8bd1ff; justify-content: flex-start; }
+.scoreboard b {
+  display: grid; place-items: center;
+  width: 1.65em; height: 1.65em;
+  font-size: 1.18em;
+  border: 1px solid;
+  background: #090c19da;
+  border-radius: 50%;
+}
+.table,.duel { display: grid; justify-items: center; gap: 3svh; margin-top: 3svh; }
+.table h2,.duel h2 { font-size: clamp(20px,3.8svh,46px); text-shadow: 0 3px 4px #000; font-style: italic; }
+.hand,.opponents,.clash { display: flex; align-items: center; justify-content: center; gap: min(3vw,34px); }
+.opponents { gap: 1vw; }
+.opponents .card { width: calc(var(--size) * .51); }
+@font-face {
+  font-family: Ninja;
+  src: url('./font/njnaruto.ttf') format('truetype');
+}
+.hand button {
+  position: relative;
+  width: var(--size);
+  transition: transform .18s ease-out;
+}
+.table .card { animation: deal .28s cubic-bezier(.16,.76,.26,1) both; }
+.hand button:nth-child(2) .card, .opponents .card:nth-child(2) { animation-delay: 65ms; }
+.hand button:nth-child(3) .card, .opponents .card:nth-child(3) { animation-delay: 130ms; }
+.opponents { --from: -22%; }
+@keyframes deal {
+  from { opacity: 0; transform: translate(12%,var(--from, 22%)) rotate(7deg); }
+  40% { opacity: 1; }
+}
+.hand button[aria-pressed=true] { transform: translateY(-1.3svh); }
+.hand button[aria-pressed=true] .card {
+  outline: 2px solid #ffc553;
+  outline-offset: 3px;
+  box-shadow: 0 16px 18px -5px #010613;
+}
+.hand button[aria-pressed=true] .crest { visibility: hidden; }
+.seal {
+  position: absolute;
+  left: 4%;
+  top: 2.7%;
+  display: grid;
+  place-items: center;
+  width: 18%;
+  aspect-ratio: 1;
+  background: #c32e19;
+  border: 2px solid #ffebc5;
+  border-radius: 20% 12% 18% 12%;
+  box-shadow: 0 2px 3px #10070799;
+  transform: rotate(-9deg);
+  animation: stamp .2s both;
+}
+.seal svg { width: 85%; height: auto; }
+@media (hover: hover) {
+  .hand button[aria-pressed=false]:hover { transform: translateY(-.8svh); }
+}
+.duel { gap: 5svh; margin-top: 5svh; }
+.duel h2[class] { position: relative; animation: stamp .24s .1s both; }
+.duel h2[class]::after {
+  content: '';
+  position: absolute;
+  inset: auto -6% -.25em;
+  height: .3em;
+  background: currentColor;
+  mask: url('./ink.svg') center / 100% 100%;
+  transform: rotate(-1deg);
+}
+.duel .clash { position: relative; isolation: isolate; color: var(--ivory); }
+.fighter { position: relative; width: min(32vw,32svh,330px); perspective: 900px; }
+.fighter .back { position: absolute; inset: 0; }
+.revealing .rival .card { backface-visibility: hidden; animation: turnUp .32s .34s cubic-bezier(.48,0,.24,1) both; }
+.revealing .rival .back { animation-name: turnOver; }
+@keyframes turnUp { from { transform: rotateY(-180deg); } to { transform: rotateY(0); } }
+@keyframes turnOver { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+.versus {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: min(16vw,160px);
+  text-transform: uppercase;
+  font: 800 clamp(18px,2.4vw,32px)/1 var(--display);
+  text-shadow: 0 2px 4px #01020a;
+}
+.versus > span {
+  font: clamp(36px,6vw,82px)/1 Ninja, var(--display);
+  transform: rotate(-9deg);
+  animation: stamp .2s .12s both;
+}
+.versus div { animation: stamp .21s both; }
+.versus svg { width: 50%; height: auto; margin: auto auto .2em; display: block; }
+.versus strong { display: block; margin-top: .26em; font-size: 1.45em; color: var(--hue); white-space: nowrap; }
+.resolved .player { --direction: 1; }
+.resolved .rival { --direction: -1; }
+.resolved.win .player, .resolved.loss .rival, .resolved.draw .fighter {
+  animation: strike .34s cubic-bezier(.2,.8,.2,1);
+}
+.resolved.win .player .card, .resolved.loss .rival .card {
+  box-shadow: 0 0 0 2px var(--hue), 0 14px 22px #0009;
+}
+.resolved.win .rival, .resolved.loss .player { animation: recoil .4s ease-out; }
+.resolved.win .rival .art, .resolved.loss .player .art {
+  filter: saturate(.35) brightness(.74);
+  transition: filter .35s;
+}
+.resolved .skills .lit { animation: emphasize .32s ease-out; }
+@keyframes emphasize {
+  35% { scale: 1.12; background: color-mix(in srgb,var(--hue) 46%,#171016); }
+}
+.point { animation: point .38s .16s; }
+@keyframes point {
+  28% { transform: scale(1.25); background: var(--ivory); color: #141322; }
+}
+@keyframes strike {
+  22% { transform: translateX(calc(var(--direction) * 7%)) scale(1.025); }
+}
+@keyframes recoil {
+  25% { transform: translateX(calc(var(--direction) * -5%)) rotate(calc(var(--direction) * -3deg)); }
+  48% { transform: translateX(calc(var(--direction) * -2%)); }
+}
+@keyframes stamp {
+  from { opacity: 0; scale: 1.4; }
+  65% { opacity: 1; scale: .96; }
+}
+.impact {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  mask-image: radial-gradient(ellipse, transparent 9%, #000 29%);
+  width: min(132%,94vw);
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  color: var(--hue);
+  opacity: 0;
+  animation: disperse .56s ease-out;
+}
+.ninjutsu .strokes { animation: flare .55s ease-out; }
+.taijutsu .impact { animation-duration: .42s; }
+.genjutsu .impact { animation: ripple .78s ease-out; }
+.genjutsu .impact g[stroke] { animation: orbit .78s ease-out; }
+@keyframes disperse {
+  0% { opacity: 1; scale: .35; }
+  24% { opacity: .84; scale: .88; }
+  100% { opacity: 0; scale: 1.06; }
+}
+@keyframes flare { from { rotate: 36deg; } to { rotate: -22deg; } }
+@keyframes orbit { to { rotate: 105deg; } }
+@keyframes ripple {
+  0% { opacity: .7; scale: .44; }
+  36% { opacity: .72; scale: .84; }
+  100% { opacity: 0; scale: 1.04; }
+}
+.results h1 { animation: stamp .26s both; }
+.results .summary { animation: enter .23s .12s both; }
+.results .summary + .summary { animation-delay: .2s; }
+.results .summary + .summary + .summary { animation-delay: .28s; }
+.results { width: min(94vw,660px); display: grid; justify-items: center; gap: 12px; animation: enter .35s both; }
+.win { color: #ffb539; }
+.loss { color: #ff8266; }
+.finalScore { display: flex; gap: 26px; align-items: center; text-transform: uppercase; font: 700 22px var(--display); margin-bottom: 12px; }
+.finalScore strong { font-size: 38px; }
+.summary { display: grid; grid-template-columns: 1fr 30px 74px 30px 1fr; width: 100%; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #b1b1b13d; }
+.summary b { font: 700 24px var(--display); }
+.summary small { display: grid; justify-items: center; text-transform: capitalize; }
+.results .brush { margin-top: 10px; }
+@media (max-width: 760px) {
+  .game { padding-top: 76px; }
+  .arena { --size: min(29vw,25svh); }
+  .scoreboard { font-size: clamp(17px,5.3vw,26px); }
+  .hand { gap: 2vw; }
+  .summary { font-size: 14px; grid-template-columns: 1fr 22px 60px 22px 1fr; }
+  .summary small { font-size: 12px; }
+  .summary b { font-size: 20px; }
+  .clash { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5svh 4vw; }
+  .fighter { width: min(44vw,28svh); }
+  .versus { grid-column: span 2; grid-row: 2; width: 100%; font-size: 24px; }
+  .versus div { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .versus > span { font-size: 34px; }
+  .impact { top: 41%; mask-image: none; }
+  .versus svg { width: 34px; margin: auto; }
+  .versus div svg { margin: 0; }
+  .versus strong { margin: 0 0 0 12px; }
+}
+@media (orientation: portrait) and (max-width: 560px) {
+  .arena { --size: min(39vw,calc(26svh - 55px)); }
+  .hand { display: grid; grid-template-columns: repeat(2,auto); gap: 12px 6vw; }
+  .hand button:last-child:nth-child(odd) { grid-column: span 2; justify-self: center; }
+  .hand button:only-child { width: min(53vw,30svh); }
+  .hand:has(> button:nth-child(2):last-child) button { width: 42vw; }
+  .opponents .card { width: min(11vw,6.5svh); }
+  .table { gap: 1.7svh; margin-top: 1.7svh; }
+  .table h2 { font-size: 22px; }
+  .game { padding: 66px 2vw 12px; }
+  .hand button[aria-pressed=true] { transform: scale(1.025); }
+  .hand button[aria-pressed=true] .card { outline-offset: 1px; }
+  .duel { margin-top: 6svh; }
+  .duel h2 { font-size: min(3.8svh,7vw); }
+}
+@media (orientation: portrait) and (max-width: 560px) and (max-height: 740px) {
+  .opponents { display: none; }
+  .arena { --size: min(40vw,calc(26svh - 35px)); }
+  .table .brush { height: 50px; }
+}
+@media (orientation: landscape) and (max-height: 575px) {
+  .game { padding: 12px 0; }
+  .arena { --size: 33svh; }
+  .game .brush { height: 45px; font-size: 20px; width: 230px; }
+  .table, .duel { margin-top: 2svh; gap: 2.5svh; }
+  .opponents { display: none; }
+  .scoreboard { font-size: 17px; }
+  .clash { display: flex; gap: 3vw; }
+  .fighter { width: 35svh; }
+  .impact { top: 50%; }
+  .versus { width: 22vw; font-size: 18px; }
+  .versus div { display: grid; justify-items: center; }
+  .versus strong { margin: 0; }
+  .results { margin-top: 50px; }
+}

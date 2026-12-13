@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="100" viewBox="0 0 500 100" preserveAspectRatio="none">
+  <filter id="rough" x="-4%" y="-10%" width="108%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".044 .36" numOctaves="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#rough)" fill="black">
+    <path d="M37 12L194 7L163 4L465 5L417 11L489 9L463 18L496 17L466 27L480 28L458 36L478 35L465 45L487 44L451 58L468 58L457 68L480 68L456 75L470 78L432 83L464 86L353 89L391 92L118 92L165 95L18 92L51 84L6 86L36 77L17 76L47 67L9 68L25 61L4 58L42 49L20 49L38 39L22 38L42 32L9 31L46 24L19 20L57 16Z"/>
+    <path d="M0 39L65 32L29 37ZM280 96L445 90L399 95ZM381 4L487 1L447 5ZM0 94L91 87L53 92ZM0 72L50 62L34 71ZM439 55L500 42L467 53ZM6 14L177 6L84 12Z"/>
+  </g>
+</svg>

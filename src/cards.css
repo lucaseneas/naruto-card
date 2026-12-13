@@ -1,0 +1,155 @@
+.card {
+  width: 100%;
+  aspect-ratio: .68;
+  display: block;
+  container-type: inline-size;
+  position: relative;
+  color: #fff9e9;
+  border-radius: 6% / 4.1%;
+  box-shadow: 0 2px 3px #000b, 0 11px 22px -6px #000c;
+  background: linear-gradient(125deg,#70411e,#ffe5a0 13%,#9f561d 27%,#fcdf85 36%,#fff5cd 49%,#cf7b2d 63%,#fff0ab 79%,#875421 93%,#f4af47);
+}
+.frame {
+  position: absolute;
+  inset: 1.65cqw;
+  display: block;
+  border-radius: 4.8cqw;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 140%,#382318,transparent 58%), #100f14;
+  box-shadow: 0 0 0 .45cqw #351900;
+  font: 800 6cqw/1 var(--display);
+  text-align: center;
+  text-transform: uppercase;
+}
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 1.1cqw;
+  border: .45cqw solid #ffdc8dbf;
+  border-radius: 4cqw;
+  pointer-events: none;
+}
+.art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 83%;
+  object-fit: cover;
+  mask-image: linear-gradient(black 74%,transparent 100%);
+}
+.crest {
+  position: absolute;
+  z-index: 1;
+  top: 3cqw;
+  left: 3cqw;
+  width: 16cqw;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: .7cqw solid #ffdc83;
+  color: #ffe599;
+  background: radial-gradient(#38261d,#0f0b0c 78%);
+  box-shadow: 0 0 0 .6cqw #221106, 0 .6cqw 2cqw #040205bd;
+}
+.crest svg { width: 75%; }
+.rank {
+  position: absolute;
+  top: 5.3cqw;
+  right: 4.5cqw;
+  display: flex;
+  gap: .3cqw;
+  color: #ffcd49;
+  filter: drop-shadow(0 .6cqw .6cqw #070305);
+}
+.rank svg { width: 7.3cqw; height: auto; stroke: #612800; stroke-width: 1.2; }
+.name {
+  position: absolute;
+  width: 100%;
+  bottom: 32cqw;
+  height: 18cqw;
+  display: grid;
+  place-items: center;
+  letter-spacing: -.025em;
+  font-size: 11cqw;
+  color: #fffaeb;
+  text-shadow: 0 .9cqw .5cqw black;
+  white-space: nowrap;
+  transform: skew(-9deg) rotate(-2deg);
+  isolation: isolate;
+}
+.name::before {
+  content: '';
+  position: absolute;
+  inset: -2cqw -8cqw;
+  background: #0c0a0aee;
+  mask: url('./ink.svg') center / 100% 100%;
+  z-index: -1;
+}
+.skills {
+  position: absolute;
+  inset: auto 4cqw 6cqw;
+  padding-top: 3cqw;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.skills::before, .ornament {
+  position: absolute;
+  content: '';
+  inset: 0 0 auto;
+  height: .55cqw;
+  background: linear-gradient(90deg, transparent,#dfa349 23%,#fff0b7,#dfa349 77%,transparent);
+}
+.ornament { inset: auto 4cqw 3.3cqw; }
+.ornament::after {
+  content: '';
+  display: block;
+  margin: -1.15cqw auto;
+  width: 3cqw;
+  height: 3cqw;
+  transform: rotate(45deg);
+  background: #ffe4a0;
+  box-shadow: -2.6cqw 2.6cqw 0 -.6cqw #c98b40,2.6cqw -2.6cqw 0 -.6cqw #c98b40;
+}
+.skills > span {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: .85cqw 1cqw;
+}
+.skills > span + span { border-left: .4cqw solid #b9864466; }
+.ninjutsu { --hue: #ff782c; }
+.taijutsu { --hue: #57caff; }
+.genjutsu { --hue: #c088ff; }
+:is(.ninjutsu,.taijutsu,.genjutsu) > svg { color: var(--hue); }
+.skills svg { width: 9.5cqw; height: 10cqw; }
+.skills b { font-size: 12.5cqw; line-height: 1; }
+.skills small { grid-column: span 2; font-size: 5.3cqw; letter-spacing: .03em; color: #efe7d9; }
+.skills .lit { background: color-mix(in srgb,var(--hue) 22%, transparent); outline: .6cqw solid var(--hue); border-radius: 1cqw; }
+.back .frame {
+  display: grid;
+  place-items: center;
+  background: repeating-radial-gradient(circle,#111524 0 2cqw,#34201e 2.5cqw 3cqw);
+}
+.back .frame svg {
+  color: #f98424;
+  width: 64%;
+  border: 1cqw solid;
+  border-radius: 50%;
+  transform: rotate(30deg);
+}
+.fan .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(116deg,transparent 38%,#fff3 47%,#fff1 51%,transparent 59%) 115% 0 / 500% 100%;
+  transition: background-position .48s;
+  pointer-events: none;
+}
+.fan button:hover .card::after { background-position: -12% 0; }
+.fan button:not(:nth-child(2)) .card {
+  background: linear-gradient(130deg,#504665,#f7f6ff,#9a96bd,#fff,#746b82);
+}
